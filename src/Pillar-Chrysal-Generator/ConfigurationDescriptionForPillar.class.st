@@ -143,5 +143,37 @@ ConfigurationDescriptionForPillar class >> itemDescriptionForPillar [
 		propertyName: #tocFile;
 		explanation: 'Identify the file to be taken as input for the root of the table of contents. When it is not specified, the table of contents will not be computed and displayed';
 		yourself)
+	.
+	(ListConfigurationItem new
+		propertyName: #onlyCheckers;
+		default: #OrderedCollection;
+		explanation: 'Identify the checker names that should only be considered. The list given by ignoredCheckers is not considered. Still checkers can be configured via checkerConfigurations field.';
+		element: #value;
+		yourself)
+	.
+	(ListConfigurationItem new
+		propertyName: #ignoredCheckers;
+		default: #OrderedCollection;
+		explanation: 'Identify the checker names that should be ignored when onlyCheckers is not used.';
+		element: #value;
+		yourself)
+	.
+	(ListConfigurationItem new
+		propertyName: #checkerConfigurations;
+		default: #OrderedCollection;
+		explanation: 'Specify some configurations for each of the checkers mentioned either in onlyCheckers or ignoredCheckers.';
+		element: #value;
+		yourself)
+	.
+	(NumberConfigurationItem new
+		propertyName: #chapterLevel;
+		explanation: 'The level of the headers that are the chapters of the book: 2 (##) by default, 1 for a book whose chapters are # headers.';
+		default: 2;
+		yourself)
+	.
+	(NumberConfigurationItem new
+		propertyName: #paragraphLevel;
+		explanation: 'The level of the headers that are paragraph labels: three levels below chapterLevel when not given.';
+		yourself)
 	}
 ]

@@ -103,6 +103,14 @@ ClapPillarCommandErrorTest >> testInternalErrorNamesItsClassAndAsksForAReport [
 ]
 
 { #category : 'tests' }
+ClapPillarCommandErrorTest >> testInvalidConfigurationValueIsAnErrorOfTheAuthor [
+
+	self report: (ChrysalInvalidValue new messageText: 'chapterLevel ''two'' must be a number, e.g. "chapterLevel" : 2').
+
+	self assert: errors contents equals: 'pillar: chapterLevel ''two'' must be a number, e.g. "chapterLevel" : 2' , String lf
+]
+
+{ #category : 'tests' }
 ClapPillarCommandErrorTest >> testMissingIncludedFileIsAnErrorOfTheAuthor [
 
 	self report: (MicResourceReferenceError new messageText:

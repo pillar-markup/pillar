@@ -112,6 +112,22 @@ PRHtmlBookOutputTest >> testBuildingTheSiteRemovesItsOldPages [
 	self deny: old exists
 ]
 
+{ #category : 'tests - book structure' }
+PRHtmlBookOutputTest >> testChapterLevelGivenAsAStringGetsTheDefaultParagraphLevel [
+
+	self writeFile: 'pillar.conf' contents: '{ "title" : "My Book", "htmlWriter" : #michtml, "chapterLevel" : "2" }'.
+
+	self assert: self parsedIndex bookStructure paragraphLevel equals: 5
+]
+
+{ #category : 'tests - book structure errors' }
+PRHtmlBookOutputTest >> testChapterLevelThatIsNotANumberStopsTheBuild [
+
+	self writeFile: 'pillar.conf' contents: '{ "title" : "My Book", "htmlWriter" : #michtml, "chapterLevel" : "two" }'.
+
+	self should: [ self build ] raise: ChrysalInvalidValue
+]
+
 { #category : 'tests - pages' }
 PRHtmlBookOutputTest >> testChapterNamedIndexDoesNotReplaceTheIndex [
 
@@ -289,6 +305,20 @@ PRHtmlBookOutputTest >> testLastPageHasNoNextPage [
 
 	self deny:
 		((self pageNamed: 'second-chapter.html') includesSubstring: '[next:')
+]
+
+{ #category : 'tests - book structure' }
+PRHtmlBookOutputTest >> testLevelsGivenAsStringsInPillarConfAreNumbers [
+
+	| structure |
+	self
+		writeFile: 'pillar.conf'
+		contents: '{ "title" : "My Book", "htmlWriter" : #michtml, "chapterLevel" : "1", "paragraphLevel" : "3" }'.
+
+	structure := self parsedIndex bookStructure.
+
+	self assert: structure chapterLevel equals: 1.
+	self assert: structure paragraphLevel equals: 3
 ]
 
 { #category : 'tests - numbers' }

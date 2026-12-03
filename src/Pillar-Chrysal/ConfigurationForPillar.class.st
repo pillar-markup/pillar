@@ -34,15 +34,7 @@ Class {
 
 { #category : 'description' }
 ConfigurationForPillar class >> chrysalDescriptions [
-	"I'm a generated method. I'm just here to help remembering how the class was generated. I should only be executed in presence of the configurationBuilder contained in the Chrysal package. Indeed the item objects only exist at compile-time and STON will recreate them.
-		Here is a sketch how the methods of the class can be regenerated.
-
-```			
-ChrysalConfigurationBuilder new 
-	configurationClass: ConfigurationForPillar2;
-	withDescriptionItems: ConfigurationForPillar chrysalDescriptions 
-```			
-"
+	"I'm a generated method. I'm just here to help remembering how the class was generated. I should only be executed in presence of the configurationBuilder contained in the Chrysal package. Indeed the item objects only exist at compile-time and STON will recreate them."
 	 ^ STON fromString: '[
 	PathConfigurationItem {
 		#propertyName : #bibFile,
@@ -149,6 +141,15 @@ ChrysalConfigurationBuilder new
 		#default : #OrderedCollection,
 		#explanation : ''Specify some configurations for each of the checkers mentioned either in onlyCheckers or ignoredCheckers.'',
 		#element : #value
+	},
+	NumberConfigurationItem {
+		#propertyName : #chapterLevel,
+		#default : 2,
+		#explanation : ''The level of the headers that are the chapters of the book: 2 (##) by default, 1 for a book whose chapters are # headers.''
+	},
+	NumberConfigurationItem {
+		#propertyName : #paragraphLevel,
+		#explanation : ''The level of the headers that are paragraph labels: three levels below chapterLevel when not given.''
 	}
 ]'
 ]
@@ -285,6 +286,18 @@ ConfigurationForPillar >> bibFile: aValue [
 ]
 
 { #category : 'accessing' }
+ConfigurationForPillar >> chapterLevel [
+	"generated code"
+	^ self propertyAt: #chapterLevel ifAbsent: [2]
+]
+
+{ #category : 'accessing' }
+ConfigurationForPillar >> chapterLevel: aValue [
+	"generated code"
+	^ self propertyAt: #chapterLevel put: aValue
+]
+
+{ #category : 'accessing' }
 ConfigurationForPillar >> checkerConfigurations [
 	"generated code"
 	^ self propertyAt: #checkerConfigurations ifAbsent: [ OrderedCollection new ]
@@ -315,6 +328,12 @@ ConfigurationForPillar >> convertBibFile: aValue [
 ]
 
 { #category : 'conversion' }
+ConfigurationForPillar >> convertChapterLevel: aValue [
+	"generated code"
+	^ self numberFrom: aValue named: #chapterLevel
+]
+
+{ #category : 'conversion' }
 ConfigurationForPillar >> convertCheckerConfigurations: aValue [
 	"generated code"
 	| elements |
@@ -327,7 +346,7 @@ ConfigurationForPillar >> convertCheckerConfigurations: aValue [
 { #category : 'conversion' }
 ConfigurationForPillar >> convertHeadingLevelOffset: aValue [
 	"generated code"
-	^ aValue
+	^ self numberFrom: aValue named: #headingLevelOffset
 ]
 
 { #category : 'conversion' }
@@ -459,6 +478,12 @@ ConfigurationForPillar >> convertOutputFile: aValue [
 ]
 
 { #category : 'conversion' }
+ConfigurationForPillar >> convertParagraphLevel: aValue [
+	"generated code"
+	^ self numberFrom: aValue named: #paragraphLevel
+]
+
+{ #category : 'conversion' }
 ConfigurationForPillar >> convertRenderStructureAsSlide: aValue [
 	"generated code"
 	^ aValue 
@@ -485,7 +510,7 @@ ConfigurationForPillar >> convertSeries: aValue [
 { #category : 'conversion' }
 ConfigurationForPillar >> convertSlideInTemplateForDeckJS: aValue [
 	"generated code"
-	^ aValue
+	^ self numberFrom: aValue named: #slideInTemplateForDeckJS
 ]
 
 { #category : 'conversion' }
@@ -503,7 +528,7 @@ ConfigurationForPillar >> convertTocFile: aValue [
 { #category : 'declared items' }
 ConfigurationForPillar >> declaredItems [
 	"generated code"
-	^ #( #bibFile #title #attribution #headingLevelOffset #series #keywords #outputDirectory #baseDirectory #mainDocument #inputFile #latexTemplate #latexChapterTemplate #htmlTemplate #htmlChapterTemplate #newLine #latexWriter #htmlWriter #slideInTemplateForDeckJS #levels #tocFile #onlyCheckers #ignoredCheckers #checkerConfigurations )
+	^ #( #bibFile #title #attribution #headingLevelOffset #series #keywords #outputDirectory #baseDirectory #mainDocument #inputFile #latexTemplate #latexChapterTemplate #htmlTemplate #htmlChapterTemplate #newLine #latexWriter #htmlWriter #slideInTemplateForDeckJS #levels #tocFile #onlyCheckers #ignoredCheckers #checkerConfigurations #chapterLevel #paragraphLevel )
 ]
 
 { #category : 'accessing' }
@@ -725,6 +750,18 @@ ConfigurationForPillar >> outputFile [
 ConfigurationForPillar >> outputFile: aValue [
 	"generated code"
 	^ self propertyAt: #outputFile put: aValue
+]
+
+{ #category : 'accessing' }
+ConfigurationForPillar >> paragraphLevel [
+	"generated code"
+	^ self propertyAt: #paragraphLevel ifAbsent: [nil]
+]
+
+{ #category : 'accessing' }
+ConfigurationForPillar >> paragraphLevel: aValue [
+	"generated code"
+	^ self propertyAt: #paragraphLevel put: aValue
 ]
 
 { #category : 'accessing' }

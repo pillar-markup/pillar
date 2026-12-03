@@ -2,7 +2,7 @@
 I am the root of the pillar commands (`pillar build`, `pillar archetype`, `pillar updateArchetype`…), run by Clap from the command line. Each subclass declares its command with `commandSpecification` and does its work in `execute`, on the `PRProject` of the working directory (`project`).
 
 I also report errors for all commands: `executeOrPrintHelp` catches any error raised by `execute`, writes it as one line on stderr (`reportError:`) and ends the command with a failure, instead of a stack trace.
-- An error of the author (`authorErrorClasses`: `PRCommandError`, `MicInvalidBookStructure`, `MicResourceReferenceError`) prints `pillar: <message>`.
+- An error of the author (`authorErrorClasses`: `PRCommandError`, `MicInvalidBookStructure`, `MicResourceReferenceError`, `ChrysalInvalidValue`) prints `pillar: <message>`.
 - Any other error is a bug of Pillar: it prints `pillar: internal error: <class>: <message>` and where to report it.
 
 ## Life cycle: who creates me and who uses me
@@ -43,7 +43,8 @@ ClapPillarCommand class >> authorErrorClasses [
 	^ {
 		  PRCommandError.
 		  MicInvalidBookStructure.
-		  MicResourceReferenceError }
+		  MicResourceReferenceError.
+		  ChrysalInvalidValue }
 ]
 
 { #category : 'accessing' }
