@@ -25,6 +25,17 @@ The Pillar markup has been retired from the compilation chain. Now Pillar editio
 ### 1. Building from sources
 For HTTPS setup, execute the `build.sh` script found in the `scripts` directory:
 
+### Here is the latest version for Pharo 14.
+
+Migratino to Pharo 14 and no support for windows.
+```bash
+$ git clone https://github.com/pillar-markup/pillar.git
+$ cd pillar
+$ git checkout v12.0.0
+$ chmod a+x ./scripts/build.sh
+$ ./scripts/build.sh
+```
+
 ### Here is the latest version for Pharo 13.
 
 Lean Pillar only Microdown format + web site generation
