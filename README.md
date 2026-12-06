@@ -125,6 +125,8 @@ The simplest way to install `LaTeX` on unix is to install texlive-full in your s
 
 Pillar does not build PDF files on Windows: it runs `latexmk` with OSSubprocess, which works only on macOS and Linux.
 
+We are interested in supporting Windows but we do not have the machines at hand. Please contact us. In particular, PDF generation requires a `LaTeX` installation such as [MiKTeX](https://miktex.org/).
+
 #### Tailored installation (for non-full lovers)
 Producing pdf documents with Pillar requires a `LaTeX` installation with certain packages.
 Check the ensure-deps.sh files and the support/latex.
