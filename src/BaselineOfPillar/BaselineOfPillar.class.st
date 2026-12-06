@@ -70,7 +70,7 @@ BaselineOfPillar >> baseline: spec [
 { #category : 'dependencies' }
 BaselineOfPillar >> chrysal: spec [
 
-	spec baseline: 'Chrysal' with: [ spec repository: 'github://Ducasse/Chrysal:v1.2.0/src' ]
+	spec baseline: 'Chrysal' with: [ spec repository: 'github://Ducasse/Chrysal:v1.2.0/' ]
 ]
 
 { #category : 'dependencies' }
@@ -85,7 +85,7 @@ BaselineOfPillar >> microdown: spec [
 
 	spec
 		baseline: 'Microdown'
-		with: [ spec repository: 'github://pillar-markup/Microdown:dev/src' ]
+		with: [ spec repository: 'github://pillar-markup/Microdown:v2.13.1/' ]
 ]
 
 { #category : 'dependencies' }
