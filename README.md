@@ -121,9 +121,9 @@ The simplest installation is to do a full Mactex installation. Just follow the i
 
 The simplest way to install `LaTeX` on unix is to install texlive-full in your system using your preferred package manager.
 
-#### Installing `LaTeX` on Windows
+#### Windows
 
-Install a `LaTeX` distribution such as [MiKTeX](https://miktex.org/) and install the dependencies specified below using the provided package manager. Then, make sure the bin directory is in your PATH environment variable. For example this could be the following value:
+Pillar does not build PDF files on Windows: it runs `latexmk` with OSSubprocess, which works only on macOS and Linux.
 
 #### Tailored installation (for non-full lovers)
 Producing pdf documents with Pillar requires a `LaTeX` installation with certain packages.

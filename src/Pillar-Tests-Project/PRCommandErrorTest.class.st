@@ -163,9 +163,6 @@ PRCommandErrorTest >> testBuildingWithoutRootFileRaisesError [
 { #category : 'tests - errors' }
 PRCommandErrorTest >> testCommandThatCannotRunRaisesError [
 
-	OSPlatform current isWindows ifTrue: [
-		^ self skip: 'Unix processes only' ].
-
 	self
 		assert: (self messageOf: [
 					 PRPDFDocument new

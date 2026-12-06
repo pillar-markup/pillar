@@ -79,19 +79,6 @@ BaselineOfPillar >> containersPropertyEnvironment: spec [
 	spec baseline: 'ContainersPropertyEnvironment' with: [ spec repository: 'github://Ducasse/Containers-PropertyEnvironment:v1.0.0' ]
 ]
 
-{ #category : 'baselines' }
-BaselineOfPillar >> customProjectAttributes [
-    "Edit to return a collection of any custom attributes e.g. for conditional loading: Array with: #'Condition1' with: #'Condition2.
-	For more information see: http://code.google.com/p/metacello/wiki/CustomProjectAttrributes "
-
-	| attributes |
-	attributes := OrderedCollection new.
-	OSPlatform current isWindows ifTrue: [ attributes add: #windows ].
-	OSPlatform current isUnix    ifTrue: [ attributes add: #unix ].
-	OSPlatform current isMacOS   ifTrue: [ attributes add: #osx ].
-	^ attributes asArray
-]
-
 { #category : 'dependencies' }
 BaselineOfPillar >> microdown: spec [
 	"self microdownPreLoad."
@@ -150,13 +137,4 @@ BaselineOfPillar >> postload: loader package: packageSpec [
 	| list |
 	list := ((Process allInstances select: [ :p | p priority = 70 ]) select: [ :e | '*OSSub*' match: e name ]).
 	list ifNotEmpty: [ :f | f first terminate ]
-]
-
-{ #category : 'dependencies' }
-BaselineOfPillar >> processWrapper: spec [
-
-	spec configuration: 'ProcessWrapper' with: [
-		spec
-			versionString: '1.2';
-			repository: 'http://smalltalkhub.com/mc/hernan/ProcessWrapper/main' ]
 ]

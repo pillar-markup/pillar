@@ -139,7 +139,6 @@ PRIntegrationTest >> includeGraphicsLineFor: aFile width: aString [
 PRIntegrationTest >> isLatexmkAvailable [
 	"Answer whether latexmk, used to build PDFs, can be run on this machine."
 
-	OSPlatform current isWindows ifTrue: [ ^ false ].
 	^ [
 		  (OSSUnixSubprocess new
 			   command: 'latexmk';
