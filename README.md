@@ -27,7 +27,7 @@ For HTTPS setup, execute the `build.sh` script found in the `scripts` directory:
 
 ### Here is the latest version for Pharo 14.
 
-Migratino to Pharo 14 and no support for windows.
+Migration to Pharo 14 and no support for windows.
 ```bash
 $ git clone https://github.com/pillar-markup/pillar.git
 $ cd pillar
